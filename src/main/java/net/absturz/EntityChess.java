@@ -2,7 +2,8 @@ package net.absturz;
 
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
-import net.absturz.commands.ExampleCommand;
+import net.absturz.commands.ChessCreate;
+import net.absturz.commands.ChessDelete;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 public class EntityChess extends JavaPlugin{
@@ -17,7 +18,8 @@ public class EntityChess extends JavaPlugin{
                 .registerComponent(BoardData.class, "EntityChess_BoardData", BoardData.CODEC);
 
 
-        this.getCommandRegistry().registerCommand(new ExampleCommand("example", "An example command"));
+        this.getCommandRegistry().registerCommand(new ChessCreate("ChessCreate", "Create a chessboard"));
+        this.getCommandRegistry().registerCommand(new ChessDelete("ChessDelete", "Delete a chessboard"));
 
     }
 }
